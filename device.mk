@@ -31,6 +31,15 @@ PRODUCT_PACKAGES += \
     FrameworksResOverlayBond \
     WifiResOverlayBond
 
+# Power
+PRODUCT_VENDOR_PROPERTIES += \
+    vendor.powerhal.config=powerhint-bond.json \
+    vendor.powerhal.interaction.min=80 \
+    vendor.powerhal.interaction.max=1000 \
+    vendor.powerhal.interaction.offset=0
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/configs/powerhint-bond.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint-bond.json
+
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += $(DEVICE_PATH)
 

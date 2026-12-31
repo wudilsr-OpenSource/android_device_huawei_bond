@@ -1,0 +1,57 @@
+{
+    "Nodes": [
+        {
+            "Name": "CPULittleClusterMinFreq",
+            "Path": "/sys/devices/system/cpu/cpu0/cpufreq/scaling_min_freq",
+            "Values": ["1709000", "480000"],
+            "ResetOnInit": true
+        },
+        {
+            "Name": "CPUBigClusterMinFreq",
+            "Path": "/sys/devices/system/cpu/cpu4/cpufreq/scaling_min_freq",
+            "Values": ["2362000", "1402000"],
+            "ResetOnInit": true
+        },
+        {
+            "Name": "TASchedtuneBoost",
+            "Path": "/dev/stune/top-app/schedtune.boost",
+            "Values": ["40", "20", "0"],
+            "ResetOnInit": true
+        },
+        {
+            "Name": "VIPSchedtuneBoost",
+            "Path": "/dev/stune/vip/schedtune.boost",
+            "Values": ["40", "20", "0"],
+            "ResetOnInit": true
+        },
+        {
+            "Name": "PowerHALMainState",
+            "Path": "vendor.powerhal.state",
+            "Type": "Property",
+            "Values": ["SUSTAINED_PERFORMANCE", ""]
+        },
+        {
+            "Name": "PowerHALAudioState",
+            "Path": "vendor.powerhal.audio",
+            "Type": "Property",
+            "Values": ["AUDIO_STREAMING_LOW_LATENCY", ""]
+        },
+        {
+            "Name": "PowerHALRenderingState",
+            "Path": "vendor.powerhal.rendering",
+            "Type": "Property",
+            "Values": ["EXPENSIVE_RENDERING", ""]
+        }
+    ],
+    "Actions": [
+        {"PowerHint": "INTERACTION", "Node": "TASchedtuneBoost", "Duration": 0, "Value": "20"},
+        {"PowerHint": "INTERACTION", "Node": "VIPSchedtuneBoost", "Duration": 0, "Value": "20"},
+        {"PowerHint": "LAUNCH", "Node": "CPULittleClusterMinFreq", "Duration": 1500, "Value": "1709000"},
+        {"PowerHint": "LAUNCH", "Node": "CPUBigClusterMinFreq", "Duration": 1500, "Value": "2362000"},
+        {"PowerHint": "LAUNCH", "Node": "TASchedtuneBoost", "Duration": 1500, "Value": "40"},
+        {"PowerHint": "LAUNCH", "Node": "VIPSchedtuneBoost", "Duration": 1500, "Value": "40"},
+        {"PowerHint": "AUDIO_STREAMING_LOW_LATENCY", "Node": "PowerHALAudioState", "Duration": 0, "Value": "AUDIO_STREAMING_LOW_LATENCY"},
+        {"PowerHint": "SUSTAINED_PERFORMANCE", "Node": "PowerHALMainState", "Duration": 0, "Value": "SUSTAINED_PERFORMANCE"},
+        {"PowerHint": "EXPENSIVE_RENDERING", "Node": "PowerHALRenderingState", "Duration": 0, "Value": "EXPENSIVE_RENDERING"}
+    ]
+}
